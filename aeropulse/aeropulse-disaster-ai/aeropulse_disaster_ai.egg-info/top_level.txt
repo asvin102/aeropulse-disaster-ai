@@ -1,0 +1,5 @@
+agents
+api
+core
+data_ingestion
+edge_pipeline

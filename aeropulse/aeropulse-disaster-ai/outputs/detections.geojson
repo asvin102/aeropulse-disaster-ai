@@ -1,0 +1,1198 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "crs": "EPSG:4326",
+    "programme": "ISRO DMSP / AeroPulse",
+    "feature_count": 54
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2706974,
+          13.0827375,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0000-00",
+        "frame_index": 0,
+        "timestamp_utc": "2026-12-01T04:00:00+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 116.075,
+        "estimated_positional_error_m": 3.14,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2703798,
+          13.0828801,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0000-01",
+        "frame_index": 0,
+        "timestamp_utc": "2026-12-01T04:00:00+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 122.714,
+        "estimated_positional_error_m": 3.24,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.271119,
+          13.0826675,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0000-02",
+        "frame_index": 0,
+        "timestamp_utc": "2026-12-01T04:00:00+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 124.635,
+        "estimated_positional_error_m": 3.27,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2705288,
+          13.0828166,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0000-03",
+        "frame_index": 0,
+        "timestamp_utc": "2026-12-01T04:00:00+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 118.183,
+        "estimated_positional_error_m": 3.17,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2706445,
+          13.0831757,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0000-04",
+        "frame_index": 0,
+        "timestamp_utc": "2026-12-01T04:00:00+00:00",
+        "category": "fire_hotspot",
+        "confidence": 0.594,
+        "severity": "high",
+        "slant_range_m": 127.521,
+        "estimated_positional_error_m": 3.31,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2711177,
+          13.0832879,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0003-00",
+        "frame_index": 3,
+        "timestamp_utc": "2026-12-01T04:00:02+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 116.431,
+        "estimated_positional_error_m": 3.15,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.270804,
+          13.0834412,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0003-01",
+        "frame_index": 3,
+        "timestamp_utc": "2026-12-01T04:00:02+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 123.127,
+        "estimated_positional_error_m": 3.25,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2715378,
+          13.0832042,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0003-02",
+        "frame_index": 3,
+        "timestamp_utc": "2026-12-01T04:00:02+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 124.97,
+        "estimated_positional_error_m": 3.27,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2709527,
+          13.0833713,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0003-03",
+        "frame_index": 3,
+        "timestamp_utc": "2026-12-01T04:00:02+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 118.523,
+        "estimated_positional_error_m": 3.18,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2715374,
+          13.0838377,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0006-00",
+        "frame_index": 6,
+        "timestamp_utc": "2026-12-01T04:00:04+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 116.752,
+        "estimated_positional_error_m": 3.15,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2712279,
+          13.0840011,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0006-01",
+        "frame_index": 6,
+        "timestamp_utc": "2026-12-01T04:00:04+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 123.509,
+        "estimated_positional_error_m": 3.25,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2719556,
+          13.0837406,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0006-02",
+        "frame_index": 6,
+        "timestamp_utc": "2026-12-01T04:00:04+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 125.252,
+        "estimated_positional_error_m": 3.28,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2713763,
+          13.083925,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0006-03",
+        "frame_index": 6,
+        "timestamp_utc": "2026-12-01T04:00:04+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 118.829,
+        "estimated_positional_error_m": 3.18,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2715133,
+          13.0842808,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0006-04",
+        "frame_index": 6,
+        "timestamp_utc": "2026-12-01T04:00:04+00:00",
+        "category": "fire_hotspot",
+        "confidence": 0.594,
+        "severity": "high",
+        "slant_range_m": 128.262,
+        "estimated_positional_error_m": 3.32,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2719566,
+          13.0843867,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0009-00",
+        "frame_index": 9,
+        "timestamp_utc": "2026-12-01T04:00:06+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 117.011,
+        "estimated_positional_error_m": 3.16,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2716515,
+          13.0845598,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0009-01",
+        "frame_index": 9,
+        "timestamp_utc": "2026-12-01T04:00:06+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 123.824,
+        "estimated_positional_error_m": 3.26,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2723723,
+          13.0842769,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0009-02",
+        "frame_index": 9,
+        "timestamp_utc": "2026-12-01T04:00:06+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 125.456,
+        "estimated_positional_error_m": 3.28,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2718001,
+          13.0844769,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0009-03",
+        "frame_index": 9,
+        "timestamp_utc": "2026-12-01T04:00:06+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 119.05,
+        "estimated_positional_error_m": 3.19,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2723754,
+          13.084935,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0012-00",
+        "frame_index": 12,
+        "timestamp_utc": "2026-12-01T04:00:08+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 117.184,
+        "estimated_positional_error_m": 3.16,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2720749,
+          13.0851169,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0012-01",
+        "frame_index": 12,
+        "timestamp_utc": "2026-12-01T04:00:08+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 124.045,
+        "estimated_positional_error_m": 3.26,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.272788,
+          13.0848137,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0012-02",
+        "frame_index": 12,
+        "timestamp_utc": "2026-12-01T04:00:08+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 125.563,
+        "estimated_positional_error_m": 3.28,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2722227,
+          13.0850283,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0012-03",
+        "frame_index": 12,
+        "timestamp_utc": "2026-12-01T04:00:08+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 119.203,
+        "estimated_positional_error_m": 3.19,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2723779,
+          13.0853799,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0012-04",
+        "frame_index": 12,
+        "timestamp_utc": "2026-12-01T04:00:08+00:00",
+        "category": "fire_hotspot",
+        "confidence": 0.594,
+        "severity": "high",
+        "slant_range_m": 128.59,
+        "estimated_positional_error_m": 3.33,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2727938,
+          13.0854829,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0015-00",
+        "frame_index": 15,
+        "timestamp_utc": "2026-12-01T04:00:10+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 117.255,
+        "estimated_positional_error_m": 3.16,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2724981,
+          13.0856726,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0015-01",
+        "frame_index": 15,
+        "timestamp_utc": "2026-12-01T04:00:10+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 124.152,
+        "estimated_positional_error_m": 3.26,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2732031,
+          13.085351,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0015-02",
+        "frame_index": 15,
+        "timestamp_utc": "2026-12-01T04:00:10+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 125.563,
+        "estimated_positional_error_m": 3.28,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2726449,
+          13.0855786,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0015-03",
+        "frame_index": 15,
+        "timestamp_utc": "2026-12-01T04:00:10+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 119.25,
+        "estimated_positional_error_m": 3.19,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.273212,
+          13.0860305,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0018-00",
+        "frame_index": 18,
+        "timestamp_utc": "2026-12-01T04:00:12+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 117.22,
+        "estimated_positional_error_m": 3.16,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.272921,
+          13.086227,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0018-01",
+        "frame_index": 18,
+        "timestamp_utc": "2026-12-01T04:00:12+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 124.139,
+        "estimated_positional_error_m": 3.26,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2736176,
+          13.0858891,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0018-02",
+        "frame_index": 18,
+        "timestamp_utc": "2026-12-01T04:00:12+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 125.453,
+        "estimated_positional_error_m": 3.28,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2730675,
+          13.0861273,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0018-03",
+        "frame_index": 18,
+        "timestamp_utc": "2026-12-01T04:00:12+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 119.165,
+        "estimated_positional_error_m": 3.19,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2732372,
+          13.0864738,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0018-04",
+        "frame_index": 18,
+        "timestamp_utc": "2026-12-01T04:00:12+00:00",
+        "category": "fire_hotspot",
+        "confidence": 0.594,
+        "severity": "high",
+        "slant_range_m": 128.373,
+        "estimated_positional_error_m": 3.33,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2736301,
+          13.0865778,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0021-00",
+        "frame_index": 21,
+        "timestamp_utc": "2026-12-01T04:00:14+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 117.081,
+        "estimated_positional_error_m": 3.16,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2733439,
+          13.0867804,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0021-01",
+        "frame_index": 21,
+        "timestamp_utc": "2026-12-01T04:00:14+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 124.008,
+        "estimated_positional_error_m": 3.26,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2740318,
+          13.086428,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0021-02",
+        "frame_index": 21,
+        "timestamp_utc": "2026-12-01T04:00:14+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 125.24,
+        "estimated_positional_error_m": 3.28,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2734893,
+          13.086676,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0021-03",
+        "frame_index": 21,
+        "timestamp_utc": "2026-12-01T04:00:14+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 118.992,
+        "estimated_positional_error_m": 3.18,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2740484,
+          13.0871253,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0024-00",
+        "frame_index": 24,
+        "timestamp_utc": "2026-12-01T04:00:16+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 116.851,
+        "estimated_positional_error_m": 3.15,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2737669,
+          13.0873331,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0024-01",
+        "frame_index": 24,
+        "timestamp_utc": "2026-12-01T04:00:16+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 123.774,
+        "estimated_positional_error_m": 3.26,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2744459,
+          13.0869679,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0024-02",
+        "frame_index": 24,
+        "timestamp_utc": "2026-12-01T04:00:16+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 124.939,
+        "estimated_positional_error_m": 3.27,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2739111,
+          13.0872245,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0024-03",
+        "frame_index": 24,
+        "timestamp_utc": "2026-12-01T04:00:16+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 118.724,
+        "estimated_positional_error_m": 3.18,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2740925,
+          13.0875647,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0024-04",
+        "frame_index": 24,
+        "timestamp_utc": "2026-12-01T04:00:16+00:00",
+        "category": "fire_hotspot",
+        "confidence": 0.594,
+        "severity": "high",
+        "slant_range_m": 127.673,
+        "estimated_positional_error_m": 3.32,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2744668,
+          13.087673,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0027-00",
+        "frame_index": 27,
+        "timestamp_utc": "2026-12-01T04:00:18+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 116.549,
+        "estimated_positional_error_m": 3.15,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2741903,
+          13.0878856,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0027-01",
+        "frame_index": 27,
+        "timestamp_utc": "2026-12-01T04:00:18+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 123.459,
+        "estimated_positional_error_m": 3.25,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2748599,
+          13.0875084,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0027-02",
+        "frame_index": 27,
+        "timestamp_utc": "2026-12-01T04:00:18+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 124.573,
+        "estimated_positional_error_m": 3.27,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2743337,
+          13.0877721,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0027-03",
+        "frame_index": 27,
+        "timestamp_utc": "2026-12-01T04:00:18+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 118.362,
+        "estimated_positional_error_m": 3.18,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2748856,
+          13.0882211,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0030-00",
+        "frame_index": 30,
+        "timestamp_utc": "2026-12-01T04:00:20+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 116.203,
+        "estimated_positional_error_m": 3.14,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2746142,
+          13.0884384,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0030-01",
+        "frame_index": 30,
+        "timestamp_utc": "2026-12-01T04:00:20+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 123.092,
+        "estimated_positional_error_m": 3.25,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2752741,
+          13.0880496,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0030-02",
+        "frame_index": 30,
+        "timestamp_utc": "2026-12-01T04:00:20+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 124.171,
+        "estimated_positional_error_m": 3.26,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2747561,
+          13.0883209,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0030-03",
+        "frame_index": 30,
+        "timestamp_utc": "2026-12-01T04:00:20+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 117.974,
+        "estimated_positional_error_m": 3.17,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2749468,
+          13.0886552,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0030-04",
+        "frame_index": 30,
+        "timestamp_utc": "2026-12-01T04:00:20+00:00",
+        "category": "fire_hotspot",
+        "confidence": 0.594,
+        "severity": "high",
+        "slant_range_m": 126.717,
+        "estimated_positional_error_m": 3.3,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2753049,
+          13.0887698,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0033-00",
+        "frame_index": 33,
+        "timestamp_utc": "2026-12-01T04:00:22+00:00",
+        "category": "person",
+        "confidence": 0.587,
+        "severity": "high",
+        "slant_range_m": 115.843,
+        "estimated_positional_error_m": 3.14,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2750389,
+          13.0889918,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0033-01",
+        "frame_index": 33,
+        "timestamp_utc": "2026-12-01T04:00:22+00:00",
+        "category": "vehicle",
+        "confidence": 0.634,
+        "severity": "moderate",
+        "slant_range_m": 122.707,
+        "estimated_positional_error_m": 3.24,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2756885,
+          13.0885911,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0033-02",
+        "frame_index": 33,
+        "timestamp_utc": "2026-12-01T04:00:22+00:00",
+        "category": "building",
+        "confidence": 0.744,
+        "severity": "high",
+        "slant_range_m": 123.767,
+        "estimated_positional_error_m": 3.26,
+        "backend_used": "openvino"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.275179,
+          13.0888702,
+          4.0
+        ]
+      },
+      "properties": {
+        "detection_id": "DET-0033-03",
+        "frame_index": 33,
+        "timestamp_utc": "2026-12-01T04:00:22+00:00",
+        "category": "flooded_area",
+        "confidence": 0.92,
+        "severity": "high",
+        "slant_range_m": 117.57,
+        "estimated_positional_error_m": 3.16,
+        "backend_used": "openvino"
+      }
+    }
+  ]
+}

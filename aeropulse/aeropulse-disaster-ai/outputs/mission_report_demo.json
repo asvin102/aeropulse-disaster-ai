@@ -1,0 +1,402 @@
+{
+  "incident_id": "INC-ISRO-DMSP-2026-CH04",
+  "mode": "demo",
+  "backend_selected": "openvino",
+  "vision": {
+    "total_detections": 54,
+    "critical_clusters": 1,
+    "sar_flood_area_sq_km": 7.47,
+    "dominant_hazards": [
+      "person",
+      "vehicle",
+      "building"
+    ],
+    "priority_sectors": [
+      "Sector 4 - Adyar Estuary Floodplain",
+      "Sector 2 - Cooum Low-Lying Corridor"
+    ],
+    "scene_interpretation": "UAV optical stream fused with Sentinel-1 SAR confirms 7.47 sq km of inundation across 2 sectors, with 12 stranded person detections, 12 stalled vehicles, and 12 exposed structures.",
+    "summary": "Identified 54 georeferenced objects across 2 flooded corridors (7.47 sq km SAR extent)."
+  },
+  "spatial": {
+    "nearest_facilities": [
+      {
+        "place_id": "ChIJ-demo-hosp-01",
+        "name": "Rajiv Gandhi Government General Hospital",
+        "facility_type": "hospital",
+        "location": {
+          "lat": 13.0747,
+          "lon": 80.2817,
+          "alt_m": 0.0
+        },
+        "distance_km": 1.48,
+        "accessible": true,
+        "phone": "+91-44-25305000"
+      },
+      {
+        "place_id": "ChIJ-demo-hosp-02",
+        "name": "Apollo Speciality Emergency Wing",
+        "facility_type": "hospital",
+        "location": {
+          "lat": 13.0967,
+          "lon": 80.2617,
+          "alt_m": 0.0
+        },
+        "distance_km": 1.84,
+        "accessible": true,
+        "phone": "+91-44-28293333"
+      },
+      {
+        "place_id": "ChIJ-demo-shelt-01",
+        "name": "Anna Centenary Cyclone & Flood Relief Shelter",
+        "facility_type": "shelter",
+        "location": {
+          "lat": 13.0667,
+          "lon": 80.2587,
+          "alt_m": 0.0
+        },
+        "distance_km": 2.21,
+        "accessible": true,
+        "phone": null
+      },
+      {
+        "place_id": "ChIJ-demo-fire-01",
+        "name": "Egmore Fire & Rescue Station (TNFRS)",
+        "facility_type": "fire_station",
+        "location": {
+          "lat": 13.0877,
+          "lon": 80.2567,
+          "alt_m": 0.0
+        },
+        "distance_km": 1.62,
+        "accessible": true,
+        "phone": null
+      }
+    ],
+    "recommended_routes": [
+      {
+        "route_id": "RTE-01",
+        "origin": {
+          "lat": 13.0827,
+          "lon": 80.2707,
+          "alt_m": 0.0
+        },
+        "destination": {
+          "lat": 13.0747,
+          "lon": 80.2817,
+          "alt_m": 0.0
+        },
+        "destination_name": "Rajiv Gandhi Government General Hospital",
+        "distance_km": 1.75,
+        "eta_minutes": 6.5,
+        "avoids_flood_zones": true,
+        "polyline_points": [
+          [
+            13.0827,
+            80.2707
+          ],
+          [
+            13.0787,
+            80.2762
+          ],
+          [
+            13.0747,
+            80.2817
+          ]
+        ],
+        "advisory": "Cleared elevated corridor to Rajiv Gandhi Government General Hospital avoiding SAR Sector 4 inundation."
+      },
+      {
+        "route_id": "RTE-02",
+        "origin": {
+          "lat": 13.0827,
+          "lon": 80.2707,
+          "alt_m": 0.0
+        },
+        "destination": {
+          "lat": 13.0967,
+          "lon": 80.2617,
+          "alt_m": 0.0
+        },
+        "destination_name": "Apollo Speciality Emergency Wing",
+        "distance_km": 2.17,
+        "eta_minutes": 7.9,
+        "avoids_flood_zones": true,
+        "polyline_points": [
+          [
+            13.0827,
+            80.2707
+          ],
+          [
+            13.0897,
+            80.2662
+          ],
+          [
+            13.0967,
+            80.2617
+          ]
+        ],
+        "advisory": "Cleared elevated corridor to Apollo Speciality Emergency Wing avoiding SAR Sector 4 inundation."
+      },
+      {
+        "route_id": "RTE-03",
+        "origin": {
+          "lat": 13.0827,
+          "lon": 80.2707,
+          "alt_m": 0.0
+        },
+        "destination": {
+          "lat": 13.0667,
+          "lon": 80.2587,
+          "alt_m": 0.0
+        },
+        "destination_name": "Anna Centenary Cyclone & Flood Relief Shelter",
+        "distance_km": 2.6,
+        "eta_minutes": 9.2,
+        "avoids_flood_zones": true,
+        "polyline_points": [
+          [
+            13.0827,
+            80.2707
+          ],
+          [
+            13.0832,
+            80.2722
+          ],
+          [
+            13.0667,
+            80.2587
+          ]
+        ],
+        "advisory": "Cleared elevated corridor to Anna Centenary Cyclone & Flood Relief Shelter avoiding SAR Sector 4 inundation."
+      }
+    ],
+    "blocked_corridors": [
+      "Sector 4 - Adyar Estuary Floodplain",
+      "Sector 2 - Cooum Low-Lying Corridor",
+      "Anna Salai Underpass (Vehicle Bottleneck)"
+    ],
+    "sar_overlap_count": 45,
+    "summary": "Cross-referenced 54 detections (45 inside SAR flood polygons); verified 4 accessible facilities and 3 flood-detour routes."
+  },
+  "damage": {
+    "overall_severity": "critical",
+    "isro_dmsp_alert_tier": "Tier-3 National",
+    "structural_damage_score": 100.0,
+    "road_disruption_score": 100.0,
+    "estimated_affected_population": 13411,
+    "damaged_structures_count": 12,
+    "stranded_individuals_count": 12,
+    "priority_zones": [
+      {
+        "rank": 1,
+        "sector_name": "Sector 4 - Adyar Estuary Floodplain",
+        "risk_score": 99.0,
+        "severity": "critical",
+        "reason": "12 stranded person detections inside SAR flood boundary."
+      },
+      {
+        "rank": 2,
+        "sector_name": "Sector 2 - Cooum Low-Lying Corridor",
+        "risk_score": 95.0,
+        "severity": "high",
+        "reason": "12 stalled vehicles and arterial road inundation blocking ambulances."
+      },
+      {
+        "rank": 3,
+        "sector_name": "Manali Industrial & Substation Belt",
+        "risk_score": 90.0,
+        "severity": "high",
+        "reason": "Thermal hotspot proximity to critical power and fuel infrastructure."
+      }
+    ],
+    "critical_infrastructure_at_risk": [
+      "Adyar 110kV Grid Substation",
+      "Kotturpuram Arterial Bridge",
+      "Guindy Emergency Medical Supply Depot"
+    ],
+    "confidence_score": 0.91,
+    "rationale": "Structural score 100.0/100 and road disruption 100.0/100 across 7.47 sq km SAR flood zone warrant Tier-3 National activation."
+  },
+  "dispatch": {
+    "incident_id": "INC-ISRO-DMSP-2026-CH04",
+    "generated_at_utc": "2026-12-01T04:22:32.374132+00:00",
+    "orders": [
+      {
+        "unit_id": "NDRF-BOAT-04",
+        "agency": "NDRF",
+        "target_sector": "Sector 4 - Adyar Estuary Floodplain",
+        "target_coords": {
+          "lat": 13.0747,
+          "lon": 80.2817,
+          "alt_m": 0.0
+        },
+        "assigned_route_id": "RTE-01",
+        "priority": 1,
+        "objective": "Deploy inflatable rescue craft to Sector 4 - Adyar Estuary Floodplain for 12 stranded individuals; stage triage at Rajiv Gandhi Govt Hospital."
+      },
+      {
+        "unit_id": "AMB-MED-11",
+        "agency": "Medical Ambulance",
+        "target_sector": "Sector 4 - Adyar Estuary Floodplain",
+        "target_coords": {
+          "lat": 13.0747,
+          "lon": 80.2817,
+          "alt_m": 0.0
+        },
+        "assigned_route_id": "RTE-01",
+        "priority": 1,
+        "objective": "Proceed via flood-detour corridor (6.5 min ETA) to establish forward trauma stabilization."
+      },
+      {
+        "unit_id": "SDRF-CLEAR-02",
+        "agency": "SDRF",
+        "target_sector": "Sector 2 - Cooum Low-Lying Corridor",
+        "target_coords": {
+          "lat": 13.0967,
+          "lon": 80.2617,
+          "alt_m": 0.0
+        },
+        "assigned_route_id": "RTE-02",
+        "priority": 2,
+        "objective": "Clear stalled vehicles along Anna Salai corridor and redirect evacuees to Anna Centenary Relief Shelter."
+      },
+      {
+        "unit_id": "TNFRS-HAZ-07",
+        "agency": "Fire & Rescue",
+        "target_sector": "Manali Industrial & Substation Belt",
+        "target_coords": {
+          "lat": 13.164,
+          "lon": 80.262,
+          "alt_m": 0.0
+        },
+        "assigned_route_id": "RTE-03",
+        "priority": 2,
+        "objective": "Contain thermal hotspot near Manali industrial corridor and protect 110kV grid."
+      }
+    ],
+    "evacuation_advisory_en": "URGENT EVACUATION ADVISORY (Tier-3 National): Severe flooding confirmed in Sector 4 - Adyar Estuary Floodplain. Avoid low-lying bridges and Anna Salai underpass. Proceed to Anna Centenary Relief Shelter or Rajiv Gandhi General Hospital via elevated eastern corridors.",
+    "translated_alerts": {
+      "en": "URGENT EVACUATION ADVISORY (Tier-3 National): Severe flooding confirmed in Sector 4 - Adyar Estuary Floodplain. Avoid low-lying bridges and Anna Salai underpass. Proceed to Anna Centenary Relief Shelter or Rajiv Gandhi General Hospital via elevated eastern corridors.",
+      "ta": "அவசர வெளியேற்ற அறிவிப்பு: பிரிவு 4 (அடையாறு முகத்துவாரம்) பகுதியில் கடுமையான வெள்ளம் உறுதி செய்யப்பட்டுள்ளது. தாழ்வான பாலங்கள் மற்றும் அண்ணா சாலை சுரங்கப்பாதையைத் தவிர்க்கவும். உயர்மட்ட கிழக்கு வழித்தடங்கள் வழியாக அண்ணா நூற்றாண்டு நிவாரண முகாம் அல்லது ராஜீவ் காந்தி அரசு மருத்துவமனைக்குச் செல்லவும்.",
+      "hi": "आपातकालीन निकासी चेतावनी: सेक्टर 4 (अड्यार मुहाना) में गंभीर बाढ़ की पुष्टि हुई है। निचले पुलों और अन्ना सलाई अंडरपास से बचें। ऊँचे पूर्वी कॉरिडोर के माध्यम से अन्ना शताब्दी राहत शिविर या राजीव गांधी सामान्य अस्पताल की ओर जाएं।",
+      "te": "అత్యవసర ఖాళీ చేయు హెచ్చరిక: సెక్టార్ 4 (అడయార్ నదీముఖద్వారం) లో తీవ్రమైన వరద నిర్ధారించబడింది. లోతట్టు వంతెనలు మరియు అన్నా సలై అండర్‌పాస్‌ను నివారించండి. ఎత్తైన తూర్పు కారిడార్ల ద్వారా అన్నా శతాబ్ది సహాయ శిబిరం లేదా రాజీవ్ గాంధీ జనరల్ ఆసుపత్రికి వెళ్లండి.",
+      "bn": "জরুরি স্থানান্তর সতর্কতা: সেক্টর ৪ (আদিয়ার মোহনা)-এ তীব্র বন্যা নিশ্চিত হয়েছে। নিচু সেতু এবং আন্না সালাই আন্ডারপাস এড়িয়ে চলুন। উঁচু পূর্ব করিডোর দিয়ে আন্না শতবার্ষিকী ত্রাণ শিবির বা রাজীব গান্ধী জেনারেল হাসপাতালে যান।"
+    }
+  },
+  "live_hazards": [
+    {
+      "source": "USGS",
+      "event_id": "us-demo-2026-bayofbengal",
+      "title": "M 4.8 - 64 km ESE of Chennai Offshore Fault",
+      "category": "earthquake",
+      "severity": "moderate",
+      "location": {
+        "lat": 12.921,
+        "lon": 80.842,
+        "alt_m": 0.0
+      },
+      "magnitude_or_frp": 4.8,
+      "timestamp_utc": "2026-12-01T02:15:00+00:00",
+      "url": "https://earthquake.usgs.gov/"
+    },
+    {
+      "source": "GDACS",
+      "event_id": "FL-2026-TN-001",
+      "title": "Red Flood Alert - Adyar & Cooum Basin, Tamil Nadu",
+      "category": "flood",
+      "severity": "critical",
+      "location": {
+        "lat": 13.016,
+        "lon": 80.241,
+        "alt_m": 0.0
+      },
+      "magnitude_or_frp": null,
+      "timestamp_utc": "2026-12-01T01:30:00+00:00",
+      "url": "https://www.gdacs.org/"
+    },
+    {
+      "source": "NASA_FIRMS",
+      "event_id": "FIRMS-VIIRS-2026-884",
+      "title": "Active Thermal Anomaly - Manali Industrial Corridor",
+      "category": "fire_hotspot",
+      "severity": "high",
+      "location": {
+        "lat": 13.164,
+        "lon": 80.262,
+        "alt_m": 0.0
+      },
+      "magnitude_or_frp": 42.7,
+      "timestamp_utc": "2026-12-01T03:05:00+00:00",
+      "url": "https://firms.modaps.eosdis.nasa.gov/"
+    }
+  ],
+  "sar_polygons": [
+    {
+      "polygon_id": "SAR-S1-ADYAR-01",
+      "sector_name": "Sector 4 - Adyar Estuary Floodplain",
+      "area_sq_km": 4.82,
+      "mean_backscatter_drop_db": -6.4,
+      "confidence": 0.93,
+      "coordinates": [
+        [
+          [
+            80.2527,
+            13.0707
+          ],
+          [
+            80.27470000000001,
+            13.0707
+          ],
+          [
+            80.27470000000001,
+            13.088700000000001
+          ],
+          [
+            80.2527,
+            13.088700000000001
+          ],
+          [
+            80.2527,
+            13.0707
+          ]
+        ]
+      ]
+    },
+    {
+      "polygon_id": "SAR-S1-COOUM-02",
+      "sector_name": "Sector 2 - Cooum Low-Lying Corridor",
+      "area_sq_km": 2.65,
+      "mean_backscatter_drop_db": -5.1,
+      "confidence": 0.89,
+      "coordinates": [
+        [
+          [
+            80.2767,
+            13.084700000000002
+          ],
+          [
+            80.29270000000001,
+            13.084700000000002
+          ],
+          [
+            80.29270000000001,
+            13.098700000000001
+          ],
+          [
+            80.2767,
+            13.098700000000001
+          ],
+          [
+            80.2767,
+            13.084700000000002
+          ]
+        ]
+      ]
+    }
+  ],
+  "mpe_meters": 1.619,
+  "pipeline_fps": 77.62,
+  "peak_memory_mb": 33.72,
+  "annotated_video_path": null
+}

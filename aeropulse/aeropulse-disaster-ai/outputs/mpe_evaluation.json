@@ -1,0 +1,178 @@
+{
+  "num_gcps": 50,
+  "altitude_agl_m": 116.0,
+  "sensor_noise_model": {
+    "gnss_horizontal_sigma_m": 0.85,
+    "gnss_vertical_sigma_m": 0.5,
+    "imu_rpy_sigma_deg": 0.35,
+    "detector_centroid_sigma_px": 1.5
+  },
+  "mean_positional_error_m": 1.619,
+  "rmse_m": 1.825,
+  "p95_error_m": 3.188,
+  "max_error_m": 3.5,
+  "threshold_m": 10.0,
+  "passes_threshold": true,
+  "sample_gcps": [
+    {
+      "gcp_id": "GCP-01",
+      "pixel_uv": [
+        306.1,
+        438.4
+      ],
+      "true_lat_lon": [
+        13.083006,
+        80.270456
+      ],
+      "estimated_lat_lon": [
+        13.0830166,
+        80.2704396
+      ],
+      "positional_error_m": 2.132
+    },
+    {
+      "gcp_id": "GCP-02",
+      "pixel_uv": [
+        1125.6,
+        595.1
+      ],
+      "true_lat_lon": [
+        13.0822477,
+        80.2710142
+      ],
+      "estimated_lat_lon": [
+        13.0822454,
+        80.2710136
+      ],
+      "positional_error_m": 0.264
+    },
+    {
+      "gcp_id": "GCP-03",
+      "pixel_uv": [
+        666.8,
+        321.3
+      ],
+      "true_lat_lon": [
+        13.0828209,
+        80.2708553
+      ],
+      "estimated_lat_lon": [
+        13.0828155,
+        80.2708505
+      ],
+      "positional_error_m": 0.794
+    },
+    {
+      "gcp_id": "GCP-04",
+      "pixel_uv": [
+        337.8,
+        569.8
+      ],
+      "true_lat_lon": [
+        13.0828702,
+        80.2703849
+      ],
+      "estimated_lat_lon": [
+        13.0828831,
+        80.2703771
+      ],
+      "positional_error_m": 1.665
+    },
+    {
+      "gcp_id": "GCP-05",
+      "pixel_uv": [
+        843.8,
+        255.7
+      ],
+      "true_lat_lon": [
+        13.0827348,
+        80.2710632
+      ],
+      "estimated_lat_lon": [
+        13.0827264,
+        80.2710697
+      ],
+      "positional_error_m": 1.17
+    },
+    {
+      "gcp_id": "GCP-06",
+      "pixel_uv": [
+        766.4,
+        288.4
+      ],
+      "true_lat_lon": [
+        13.0827693,
+        80.2709683
+      ],
+      "estimated_lat_lon": [
+        13.082789,
+        80.2709682
+      ],
+      "positional_error_m": 2.191
+    },
+    {
+      "gcp_id": "GCP-07",
+      "pixel_uv": [
+        660.2,
+        262.9
+      ],
+      "true_lat_lon": [
+        13.0828764,
+        80.2708984
+      ],
+      "estimated_lat_lon": [
+        13.0828623,
+        80.2708871
+      ],
+      "positional_error_m": 1.989
+    },
+    {
+      "gcp_id": "GCP-08",
+      "pixel_uv": [
+        925.2,
+        616.7
+      ],
+      "true_lat_lon": [
+        13.0823842,
+        80.2708326
+      ],
+      "estimated_lat_lon": [
+        13.082367,
+        80.2708225
+      ],
+      "positional_error_m": 2.203
+    },
+    {
+      "gcp_id": "GCP-09",
+      "pixel_uv": [
+        626.9,
+        132.0
+      ],
+      "true_lat_lon": [
+        13.0830195,
+        80.2709817
+      ],
+      "estimated_lat_lon": [
+        13.0830342,
+        80.2709822
+      ],
+      "positional_error_m": 1.635
+    },
+    {
+      "gcp_id": "GCP-10",
+      "pixel_uv": [
+        784.6,
+        449.4
+      ],
+      "true_lat_lon": [
+        13.0826222,
+        80.2708501
+      ],
+      "estimated_lat_lon": [
+        13.0826198,
+        80.2708535
+      ],
+      "positional_error_m": 0.455
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "device_label": "Intel x86_64 (Intel64 Family 6 Model 142 Stepping 12, GenuineIntel)",
+  "backend": "openvino",
+  "execution_provider": "CPUExecutionProvider",
+  "precision": "INT8",
+  "input_resolution": "640x384",
+  "batch_size": 4,
+  "frames_evaluated": 20,
+  "measured_fps": 77.62,
+  "mean_batch_latency_ms": 24.651,
+  "p95_batch_latency_ms": 25.063,
+  "rss_before_mb": 0.0,
+  "rss_after_mb": 33.72,
+  "peak_traced_alloc_mb": 33.72,
+  "reference_device_profiles": [
+    {
+      "device": "NVIDIA Jetson Orin Nano (8 GB)",
+      "backend": "tensorrt_fp16",
+      "precision": "FP16",
+      "target_fps": 62.4,
+      "peak_ram_mb": 780
+    },
+    {
+      "device": "Apple M2 / M3 MacBook",
+      "backend": "coreml_mps",
+      "precision": "FP16",
+      "target_fps": 48.0,
+      "peak_ram_mb": 640
+    },
+    {
+      "device": "Intel Core i5 / i7 Laptop",
+      "backend": "openvino",
+      "precision": "INT8/FP16",
+      "target_fps": 31.5,
+      "peak_ram_mb": 520
+    },
+    {
+      "device": "Raspberry Pi 5 / Generic ARM64 (4 GB)",
+      "backend": "onnxruntime_int8",
+      "precision": "INT8",
+      "target_fps": 14.8,
+      "peak_ram_mb": 340
+    }
+  ]
+}

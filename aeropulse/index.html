@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroPulse Disaster AI — ISRO DMSP Command Dashboard</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-header: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-on-dark: #f8fafc;
+      --border-subtle: #cbd5e1;
+      --accent-primary: #1d4ed8;
+      --accent-primary-hover: #1e40af;
+      --badge-critical-bg: #991b1b;
+      --badge-high-bg: #9a3412;
+      --badge-safe-bg: #065f46;
+      --focus-ring: #d97706;
+      --radius: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--bg-header);
+      color: var(--text-on-dark);
+      padding: 0.75rem 1rem;
+      z-index: 1000;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0.5rem;
+      top: 0.5rem;
+      outline: 3px solid var(--focus-ring);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    header {
+      background-color: var(--bg-header);
+      color: var(--text-on-dark);
+      padding: 1rem 1.25rem;
+      border-bottom: 3px solid var(--accent-primary);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .brand-subtitle {
+      margin: 0.15rem 0 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mode-pill {
+      display: inline-block;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+    }
+
+    nav[aria-label="Dashboard sections"] {
+      background-color: #1e293b;
+      padding: 0.5rem 1.25rem;
+    }
+
+    .nav-tabs {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background-color: #334155;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: var(--radius);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--accent-primary);
+      border-color: #93c5fd;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 1rem auto;
+      padding: 0 1rem 2rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .live-banner {
+      background-color: #eff6ff;
+      border-left: 5px solid var(--accent-primary);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.55rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: #e2e8f0;
+      color: #0f172a;
+      border: 1px solid #94a3b8;
+      border-radius: var(--radius);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .btn-secondary[aria-pressed="true"] {
+      background-color: #1e293b;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .badge-critical { background-color: var(--badge-critical-bg); }
+    .badge-high { background-color: var(--badge-high-bg); }
+    .badge-safe { background-color: var(--badge-safe-bg); }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      align-items: center;
+    }
+
+    .map-viewport {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    svg#tactical-map {
+      width: 100%;
+      height: 350px;
+      display: block;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.6rem;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 0.3rem;
+      vertical-align: middle;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid #64748b;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background-color: #ffffff;
+      margin-bottom: 0.65rem;
+    }
+
+    .hidden-panel {
+      display: none;
+    }
+
+    footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">AeroPulse Disaster AI</h1>
+        <p class="brand-subtitle">ISRO DMSP Aligned UAV Edge + Sentinel-1 SAR + Gemini Multi-Agent Operations</p>
+      </div>
+      <div class="header-actions">
+        <span id="runtime-mode-pill" class="mode-pill">Detecting Mode...</span>
+        <button id="refresh-btn" type="button" class="btn-primary">Refresh Mission Telemetry</button>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Dashboard sections">
+    <div class="nav-tabs" role="tablist" aria-label="Mission Views">
+      <button type="button" role="tab" id="tab-overview" class="tab-btn" aria-selected="true" aria-controls="panel-overview" tabindex="0">Overview &amp; Map</button>
+      <button type="button" role="tab" id="tab-dispatch" class="tab-btn" aria-selected="false" aria-controls="panel-dispatch" tabindex="-1">Dispatch &amp; Routes</button>
+      <button type="button" role="tab" id="tab-voice" class="tab-btn" aria-selected="false" aria-controls="panel-voice" tabindex="-1">Voice &amp; Live Translate</button>
+    </div>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <div id="status-region" class="live-banner" role="status" aria-live="polite">
+      Initializing mission telemetry...
+    </div>
+
+    <section aria-labelledby="kpi-heading">
+      <h2 id="kpi-heading" style="margin:0 0 0.5rem; font-size:1.1rem;">Mission Telemetry Summary</h2>
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label">Edge Runtime Backend</div>
+          <div id="kpi-backend" class="kpi-value">--</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Georef Mean Error (MPE)</div>
+          <div id="kpi-mpe" class="kpi-value">--</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">SAR Flood Extent</div>
+          <div id="kpi-sar" class="kpi-value">--</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">ISRO DMSP Alert Tier</div>
+          <div id="kpi-tier" class="kpi-value">--</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="two-col">
+        <div class="card">
+          <h2 style="margin-top:0; font-size:1.1rem;">Georeferenced Hazard &amp; SAR Map</h2>
+          <div class="map-toolbar" role="group" aria-label="Map layer and zoom controls">
+            <button type="button" id="filter-all" class="btn-secondary" aria-pressed="true">All Layers</button>
+            <button type="button" id="filter-person" class="btn-secondary" aria-pressed="false">Stranded Persons</button>
+            <button type="button" id="filter-sar" class="btn-secondary" aria-pressed="false">SAR Flood Zones</button>
+            <button type="button" id="zoom-in" class="btn-secondary" aria-label="Zoom in map">Zoom +</button>
+            <button type="button" id="zoom-out" class="btn-secondary" aria-label="Zoom out map">Zoom -</button>
+          </div>
+          <div class="map-viewport">
+            <svg id="tactical-map" viewBox="0 0 600 350" role="img" aria-label="Tactical map displaying Sentinel-1 SAR flood polygons, georeferenced UAV detections, safe hospitals, and emergency corridors">
+              <title>AeroPulse Operational Sector Map</title>
+              <rect x="0" y="0" width="600" height="350" fill="#dbeafe"></rect>
+            </svg>
+          </div>
+          <div class="map-legend" aria-label="Map Legend">
+            <span><span class="legend-dot" style="background:#1d4ed8;"></span>Sentinel-1 SAR Flood Zone</span>
+            <span><span class="legend-dot" style="background:#991b1b;"></span>Stranded Person</span>
+            <span><span class="legend-dot" style="background:#9a3412;"></span>Vehicle / Building / Flooded</span>
+            <span><span class="legend-dot" style="background:#065f46;"></span>Safe Facility &amp; Detour Route</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0; font-size:1.1rem;">Priority Risk Zones &amp; Live Feeds</h2>
+          <div id="priority-zones-list" aria-label="Ranked high risk priority zones"></div>
+          <h3 style="font-size:0.98rem; margin-bottom:0.4rem;">Multi-Agency Hazard Feeds</h3>
+          <ul id="live-feeds-list" style="padding-left:1.2rem; margin:0 0 0.85rem;"></ul>
+          <h3 style="font-size:0.98rem; margin-bottom:0.4rem;">Nearest Accessible Facilities</h3>
+          <ul id="facilities-list" style="padding-left:1.2rem; margin:0;"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-dispatch" role="tabpanel" aria-labelledby="tab-dispatch" class="hidden-panel">
+      <div class="card">
+        <h2 style="margin-top:0; font-size:1.1rem;">Traffic-Aware Emergency Dispatch Plan</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Unit ID</th>
+                <th scope="col">Agency</th>
+                <th scope="col">Target Sector</th>
+                <th scope="col">Route</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Objective</th>
+              </tr>
+            </thead>
+            <tbody id="dispatch-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-voice" role="tabpanel" aria-labelledby="tab-voice" class="hidden-panel">
+      <div class="two-col">
+        <div class="card">
+          <h2 style="margin-top:0; font-size:1.1rem;">Responder Voice Assistant (Gemini Live API)</h2>
+          <form id="voice-form">
+            <label for="voice-query">Responder Query Transcript</label>
+            <input id="voice-query" type="text" value="Find the nearest accessible hospital near Sector 4" required>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <button type="submit" class="btn-primary">Ask Responder Assistant</button>
+              <button type="button" id="speak-reply-btn" class="btn-secondary">Read Reply Aloud</button>
+            </div>
+          </form>
+          <div id="voice-output" class="live-banner" style="margin-top:0.75rem;" aria-live="polite">
+            Ready for responder Q&amp;A with orchestrator tool calling.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0; font-size:1.1rem;">Field Interpreter (Gemini Live Translate)</h2>
+          <form id="interpret-form">
+            <label for="target-lang">Target Local Language</label>
+            <select id="target-lang">
+              <option value="ta">Tamil (தமிழ்)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="te">Telugu (తెలుగు)</option>
+              <option value="bn">Bengali (বাংলা)</option>
+              <option value="es">Spanish (Español)</option>
+            </select>
+            <label for="interpret-text">Spoken Field Message</label>
+            <input id="interpret-text" type="text" value="Please evacuate to Anna Centenary Relief Shelter immediately via the eastern bridge." required>
+            <button type="submit" class="btn-primary">Translate Speech</button>
+          </form>
+          <div id="interpret-output" class="live-banner" style="margin-top:0.75rem;" aria-live="polite">
+            Dedicated audio-to-audio translation mode (no tool calling).
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <h2 style="margin-top:0; font-size:1.1rem;">Multilingual Evacuation Alerts (Cloud Translation API)</h2>
+        <div id="alerts-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    AeroPulse Disaster AI &bull; PromptWars x TechSpark &bull; WCAG AA Accessible Operations Console (FastAPI + Vercel/Netlify Static Compatible)
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const EMBEDDED_DEMO_MISSION = {
+        incident_id: "INC-ISRO-DMSP-2026-CH04",
+        mode: "demo",
+        backend_selected: "openvino",
+        mpe_meters: 1.619,
+        pipeline_fps: 77.62,
+        peak_memory_mb: 33.72,
+        vision: {
+          total_detections: 54,
+          critical_clusters: 4,
+          sar_flood_area_sq_km: 7.47,
+          summary: "Identified 54 georeferenced objects across 2 flooded corridors (7.47 sq km SAR extent)."
+        },
+        sar_polygons: [
+          {
+            polygon_id: "SAR-S1-ADYAR-01",
+            sector_name: "Sector 4 - Adyar Estuary Floodplain",
+            area_sq_km: 4.82,
+            coordinates: [[[80.2527, 13.0707], [80.2747, 13.0707], [80.2747, 13.0887], [80.2527, 13.0887], [80.2527, 13.0707]]]
+          },
+          {
+            polygon_id: "SAR-S1-COOUM-02",
+            sector_name: "Sector 2 - Cooum Low-Lying Corridor",
+            area_sq_km: 2.65,
+            coordinates: [[[80.2767, 13.0847], [80.2927, 13.0847], [80.2927, 13.0987], [80.2767, 13.0987], [80.2767, 13.0847]]]
+          }
+        ],
+        live_hazards: [
+          { source: "USGS", title: "M 4.8 - 64 km ESE of Chennai Offshore Fault", severity: "moderate" },
+          { source: "GDACS", title: "Red Flood Alert - Adyar & Cooum Basin, Tamil Nadu", severity: "critical" },
+          { source: "NASA_FIRMS", title: "Active Thermal Anomaly - Manali Industrial Corridor", severity: "high" }
+        ],
+        spatial: {
+          nearest_facilities: [
+            { name: "Rajiv Gandhi Government General Hospital", facility_type: "hospital", distance_km: 1.48, location: { lat: 13.0747, lon: 80.2817 } },
+            { name: "Apollo Speciality Emergency Wing", facility_type: "hospital", distance_km: 1.84, location: { lat: 13.0967, lon: 80.2617 } },
+            { name: "Anna Centenary Cyclone & Flood Relief Shelter", facility_type: "shelter", distance_km: 2.21, location: { lat: 13.0667, lon: 80.2587 } },
+            { name: "Egmore Fire & Rescue Station (TNFRS)", facility_type: "fire_station", distance_km: 1.62, location: { lat: 13.0877, lon: 80.2567 } }
+          ],
+          recommended_routes: [
+            { route_id: "RTE-01", destination_name: "Rajiv Gandhi Government General Hospital", eta_minutes: 6.4, polyline_points: [[13.0827, 80.2707], [13.0872, 80.2837], [13.0747, 80.2817]] },
+            { route_id: "RTE-02", destination_name: "Apollo Speciality Emergency Wing", eta_minutes: 7.7, polyline_points: [[13.0827, 80.2707], [13.0982, 80.2737], [13.0967, 80.2617]] },
+            { route_id: "RTE-03", destination_name: "Anna Centenary Cyclone & Flood Relief Shelter", eta_minutes: 9.0, polyline_points: [[13.0827, 80.2707], [13.0832, 80.2722], [13.0667, 80.2587]] }
+          ]
+        },
+        damage: {
+          isro_dmsp_alert_tier: "Tier-3 National",
+          priority_zones: [
+            { rank: 1, sector_name: "Sector 4 - Adyar Estuary Floodplain", risk_score: 99.0, severity: "critical", reason: "12 stranded person detections inside SAR flood boundary." },
+            { rank: 2, sector_name: "Sector 2 - Cooum Low-Lying Corridor", risk_score: 68.0, severity: "high", reason: "Stalled vehicles and arterial road inundation blocking ambulances." },
+            { rank: 3, sector_name: "Manali Industrial & Substation Belt", risk_score: 90.0, severity: "high", reason: "Thermal hotspot proximity to critical power and fuel infrastructure." }
+          ]
+        },
+        dispatch: {
+          orders: [
+            { unit_id: "NDRF-BOAT-04", agency: "NDRF", target_sector: "Sector 4 - Adyar Estuary Floodplain", assigned_route_id: "RTE-01", priority: 1, objective: "Deploy inflatable rescue craft to Sector 4 for stranded individuals; stage triage at Rajiv Gandhi Govt Hospital." },
+            { unit_id: "AMB-MED-11", agency: "Medical Ambulance", target_sector: "Sector 4 - Adyar Estuary Floodplain", assigned_route_id: "RTE-01", priority: 1, objective: "Proceed via flood-detour corridor (6.4 min ETA) to establish forward trauma stabilization." },
+            { unit_id: "SDRF-CLEAR-02", agency: "SDRF", target_sector: "Sector 2 - Cooum Low-Lying Corridor", assigned_route_id: "RTE-02", priority: 2, objective: "Clear stalled vehicles along Anna Salai corridor and redirect evacuees to Anna Centenary Relief Shelter." },
+            { unit_id: "TNFRS-HAZ-07", agency: "Fire & Rescue", target_sector: "Manali Industrial & Substation Belt", assigned_route_id: "RTE-03", priority: 2, objective: "Contain thermal hotspot near Manali industrial corridor and protect 110kV grid." }
+          ],
+          translated_alerts: {
+            en: "URGENT EVACUATION ADVISORY (Tier-3 National): Severe flooding confirmed in Sector 4 - Adyar Estuary Floodplain. Avoid low-lying bridges and Anna Salai underpass.",
+            ta: "அவசர வெளியேற்ற அறிவிப்பு: பிரிவு 4 (அடையாறு முகத்துவாரம்) பகுதியில் கடுமையான வெள்ளம் உறுதி செய்யப்பட்டுள்ளது. தாழ்வான பாலங்களைத் தவிர்த்து உயர்மட்ட கிழக்கு வழித்தடங்கள் வழியாக நிவாரண முகாமுக்குச் செல்லவும்.",
+            hi: "आपातकालीन निकासी चेतावनी: सेक्टर 4 (अड्यार मुहाना) में गंभीर बाढ़ की पुष्टि हुई है। निचले पुलों से बचें और ऊँचे पूर्वी कॉरिडोर से राहत शिविर जाएं।",
+            te: "అత్యవసర ఖాళీ చేయు హెచ్చరిక: సెక్టార్ 4 (అడయార్) లో తీవ్రమైన వరద నిర్ధారించబడింది. తూర్పు కారిడార్ ద్వారా సహాయ శిబిరానికి వెళ్లండి.",
+            bn: "জরুরি স্থানান্তর সতর্কতা: সেক্টর ৪ (আদিয়ার)-এ তীব্র বন্যা নিশ্চিত হয়েছে। উঁচু পূর্ব করিডোর দিয়ে ত্রাণ শিবিরে যান।"
+          }
+        }
+      };
+
+      const EMBEDDED_DEMO_GEOJSON = {
+        type: "FeatureCollection",
+        features: Array.from({ length: 12 }, (_, idx) => ({
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [80.263 + idx * 0.0018, 13.076 + idx * 0.0014, 4.0] },
+          properties: {
+            detection_id: `DET-DEMO-${idx + 1}`,
+            category: idx % 3 === 0 ? "person" : idx % 3 === 1 ? "flooded_area" : "building"
+          }
+        }))
+      };
+
+      let cachedMission = null;
+      let cachedGeojson = null;
+      let currentLayer = "all";
+      let zoomScale = 1.0;
+      let apiAvailable = false;
+
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(tab) {
+        tabs.forEach((t) => {
+          const selected = t === tab;
+          t.setAttribute("aria-selected", String(selected));
+          t.setAttribute("tabindex", selected ? "0" : "-1");
+        });
+        panels.forEach((p) => {
+          const matches = p.id === tab.getAttribute("aria-controls");
+          p.classList.toggle("hidden-panel", !matches);
+        });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => activateTab(tab));
+        tab.addEventListener("keydown", (ev) => {
+          if (ev.key === "ArrowRight") {
+            ev.preventDefault();
+            const next = tabs[(idx + 1) % tabs.length];
+            next.focus();
+            activateTab(next);
+          } else if (ev.key === "ArrowLeft") {
+            ev.preventDefault();
+            const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+            prev.focus();
+            activateTab(prev);
+          } else if (ev.key === "Escape") {
+            activateTab(tabs[0]);
+            tabs[0].focus();
+          }
+        });
+      });
+
+      function projectCoord(lon, lat, centerLon, centerLat) {
+        const scale = 9500 * zoomScale;
+        const x = 300 + (lon - centerLon) * scale;
+        const y = 175 - (lat - centerLat) * scale;
+        return [x, y];
+      }
+
+      function renderMap() {
+        const svg = document.getElementById("tactical-map");
+        while (svg.firstChild) {
+          svg.removeChild(svg.firstChild);
+        }
+        const ns = "http://www.w3.org/2000/svg";
+        const title = document.createElementNS(ns, "title");
+        title.textContent = "AeroPulse Operational Sector Map";
+        svg.appendChild(title);
+
+        const bg = document.createElementNS(ns, "rect");
+        bg.setAttribute("x", "0");
+        bg.setAttribute("y", "0");
+        bg.setAttribute("width", "600");
+        bg.setAttribute("height", "350");
+        bg.setAttribute("fill", "#e2e8f0");
+        svg.appendChild(bg);
+
+        if (!cachedMission) return;
+        const centerLon = 80.2707;
+        const centerLat = 13.0827;
+
+        // Subtle coordinate grid
+        for (let gx = 60; gx < 600; gx += 60) {
+          const vline = document.createElementNS(ns, "line");
+          vline.setAttribute("x1", String(gx));
+          vline.setAttribute("y1", "0");
+          vline.setAttribute("x2", String(gx));
+          vline.setAttribute("y2", "350");
+          vline.setAttribute("stroke", "#cbd5e1");
+          vline.setAttribute("stroke-width", "1");
+          svg.appendChild(vline);
+        }
+        for (let gy = 50; gy < 350; gy += 50) {
+          const hline = document.createElementNS(ns, "line");
+          hline.setAttribute("x1", "0");
+          hline.setAttribute("y1", String(gy));
+          hline.setAttribute("x2", "600");
+          hline.setAttribute("y2", String(gy));
+          hline.setAttribute("stroke", "#cbd5e1");
+          hline.setAttribute("stroke-width", "1");
+          svg.appendChild(hline);
+        }
+
+        // SAR Flood polygons
+        if (currentLayer === "all" || currentLayer === "sar") {
+          (cachedMission.sar_polygons || []).forEach((poly) => {
+            const ring = (poly.coordinates && poly.coordinates[0]) || [];
+            if (!ring.length) return;
+            const pts = ring.map((pt) => projectCoord(pt[0], pt[1], centerLon, centerLat).join(",")).join(" ");
+            const el = document.createElementNS(ns, "polygon");
+            el.setAttribute("points", pts);
+            el.setAttribute("fill", "rgba(29, 78, 216, 0.28)");
+            el.setAttribute("stroke", "#1e3a8a");
+            el.setAttribute("stroke-width", "2");
+            svg.appendChild(el);
+          });
+        }
+
+        // Safe routes & facilities
+        if (currentLayer === "all") {
+          (cachedMission.spatial?.recommended_routes || []).forEach((rte) => {
+            const pts = (rte.polyline_points || [])
+              .map((p) => projectCoord(p[1], p[0], centerLon, centerLat).join(","))
+              .join(" ");
+            const line = document.createElementNS(ns, "polyline");
+            line.setAttribute("points", pts);
+            line.setAttribute("fill", "none");
+            line.setAttribute("stroke", "#065f46");
+            line.setAttribute("stroke-width", "2.5");
+            line.setAttribute("stroke-dasharray", "5,4");
+            svg.appendChild(line);
+          });
+
+          (cachedMission.spatial?.nearest_facilities || []).forEach((fac) => {
+            const [fx, fy] = projectCoord(fac.location.lon, fac.location.lat, centerLon, centerLat);
+            const sq = document.createElementNS(ns, "rect");
+            sq.setAttribute("x", String(fx - 5));
+            sq.setAttribute("y", String(fy - 5));
+            sq.setAttribute("width", "10");
+            sq.setAttribute("height", "10");
+            sq.setAttribute("fill", "#065f46");
+            sq.setAttribute("stroke", "#ffffff");
+            sq.setAttribute("stroke-width", "1.5");
+            svg.appendChild(sq);
+          });
+        }
+
+        // Georeferenced detections
+        if (currentLayer !== "sar" && cachedGeojson && Array.isArray(cachedGeojson.features)) {
+          cachedGeojson.features.forEach((feat) => {
+            const cat = feat.properties?.category || "unknown";
+            if (currentLayer === "person" && cat !== "person") return;
+            const coords = feat.geometry?.coordinates || [];
+            if (coords.length < 2) return;
+            const [cx, cy] = projectCoord(coords[0], coords[1], centerLon, centerLat);
+            const dot = document.createElementNS(ns, "circle");
+            dot.setAttribute("cx", String(cx));
+            dot.setAttribute("cy", String(cy));
+            dot.setAttribute("r", cat === "person" ? "6" : "4");
+            dot.setAttribute("fill", cat === "person" ? "#991b1b" : "#9a3412");
+            dot.setAttribute("stroke", "#ffffff");
+            dot.setAttribute("stroke-width", "1.5");
+            svg.appendChild(dot);
+          });
+        }
+      }
+
+      function renderMission(mission, modeLabel) {
+        cachedMission = mission;
+        document.getElementById("runtime-mode-pill").textContent = modeLabel;
+        document.getElementById("kpi-backend").textContent = mission.backend_selected;
+        document.getElementById("kpi-mpe").textContent = `${mission.mpe_meters.toFixed(2)} m`;
+        document.getElementById("kpi-sar").textContent = `${mission.vision.sar_flood_area_sq_km.toFixed(2)} km²`;
+        document.getElementById("kpi-tier").textContent = mission.damage.isro_dmsp_alert_tier;
+
+        document.getElementById("status-region").textContent =
+          `Incident ${mission.incident_id}: ${mission.vision.total_detections} detections | MPE ${mission.mpe_meters.toFixed(2)} m | ${mission.pipeline_fps} FPS (${modeLabel})`;
+
+        const zonesEl = document.getElementById("priority-zones-list");
+        zonesEl.textContent = "";
+        (mission.damage.priority_zones || []).forEach((zone) => {
+          const item = document.createElement("div");
+          item.style.marginBottom = "0.6rem";
+          const badge = document.createElement("span");
+          badge.className = zone.severity === "critical" ? "badge badge-critical" : "badge badge-high";
+          badge.textContent = `#${zone.rank} ${zone.severity.toUpperCase()} (${zone.risk_score})`;
+          const title = document.createElement("strong");
+          title.textContent = ` ${zone.sector_name} — `;
+          const reason = document.createElement("span");
+          reason.textContent = zone.reason;
+          item.appendChild(badge);
+          item.appendChild(title);
+          item.appendChild(reason);
+          zonesEl.appendChild(item);
+        });
+
+        const feedsEl = document.getElementById("live-feeds-list");
+        feedsEl.textContent = "";
+        (mission.live_hazards || []).forEach((ev) => {
+          const li = document.createElement("li");
+          li.textContent = `[${ev.source}] ${ev.title} (${ev.severity.toUpperCase()})`;
+          feedsEl.appendChild(li);
+        });
+
+        const facEl = document.getElementById("facilities-list");
+        facEl.textContent = "";
+        (mission.spatial?.nearest_facilities || []).forEach((fac) => {
+          const li = document.createElement("li");
+          li.textContent = `${fac.name} (${fac.facility_type}, ${fac.distance_km} km)`;
+          facEl.appendChild(li);
+        });
+
+        const tbody = document.getElementById("dispatch-tbody");
+        tbody.textContent = "";
+        (mission.dispatch.orders || []).forEach((ord) => {
+          const tr = document.createElement("tr");
+          [
+            ord.unit_id,
+            ord.agency,
+            ord.target_sector,
+            ord.assigned_route_id,
+            `P${ord.priority}`,
+            ord.objective,
+          ].forEach((val) => {
+            const td = document.createElement("td");
+            td.textContent = String(val);
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+
+        const alertsEl = document.getElementById("alerts-container");
+        alertsEl.textContent = "";
+        const alerts = mission.dispatch.translated_alerts || {};
+        Object.entries(alerts).forEach(([lang, text]) => {
+          const box = document.createElement("div");
+          box.className = "card";
+          box.style.marginBottom = "0.6rem";
+          const hdr = document.createElement("strong");
+          hdr.textContent = `[${lang.toUpperCase()}] `;
+          const body = document.createElement("span");
+          body.textContent = String(text);
+          box.appendChild(hdr);
+          box.appendChild(body);
+          alertsEl.appendChild(box);
+        });
+      }
+
+      async function loadAll() {
+        // 1. Try live FastAPI backend (/api/mission)
+        if (window.location.protocol !== "file:") {
+          try {
+            const [missionRes, geoRes] = await Promise.all([
+              fetch("/api/mission"),
+              fetch("/api/detections.geojson"),
+            ]);
+            if (missionRes.ok && geoRes.ok) {
+              const mission = await missionRes.json();
+              cachedGeojson = await geoRes.json();
+              apiAvailable = true;
+              renderMission(mission, "FastAPI Backend Connected");
+              renderMap();
+              return;
+            }
+          } catch (_err) {
+            // Fall through to static Vercel/Netlify JSON artifacts
+          }
+
+          // 2. Try static deployed outputs/ JSON (Vercel / Netlify)
+          try {
+            const [missionRes, geoRes] = await Promise.all([
+              fetch("/outputs/mission_report_demo.json"),
+              fetch("/outputs/detections.geojson"),
+            ]);
+            if (missionRes.ok && geoRes.ok) {
+              const mission = await missionRes.json();
+              cachedGeojson = await geoRes.json();
+              apiAvailable = false;
+              renderMission(mission, "Static Edge Demo (Vercel / Netlify)");
+              renderMap();
+              return;
+            }
+          } catch (_err) {
+            // Fall through to embedded offline snapshot
+          }
+        }
+
+        // 3. Embedded offline snapshot (file:// or zero-backend browser mode)
+        apiAvailable = false;
+        cachedGeojson = EMBEDDED_DEMO_GEOJSON;
+        renderMission(EMBEDDED_DEMO_MISSION, "Standalone Browser Demo");
+        renderMap();
+      }
+
+      function setLayerFilter(layer, activeBtnId) {
+        currentLayer = layer;
+        ["filter-all", "filter-person", "filter-sar"].forEach((id) => {
+          document.getElementById(id).setAttribute("aria-pressed", String(id === activeBtnId));
+        });
+        renderMap();
+      }
+
+      document.getElementById("refresh-btn").addEventListener("click", loadAll);
+      document.getElementById("filter-all").addEventListener("click", () => setLayerFilter("all", "filter-all"));
+      document.getElementById("filter-person").addEventListener("click", () => setLayerFilter("person", "filter-person"));
+      document.getElementById("filter-sar").addEventListener("click", () => setLayerFilter("sar", "filter-sar"));
+      document.getElementById("zoom-in").addEventListener("click", () => { zoomScale = Math.min(3.0, zoomScale * 1.25); renderMap(); });
+      document.getElementById("zoom-out").addEventListener("click", () => { zoomScale = Math.max(0.5, zoomScale / 1.25); renderMap(); });
+
+      document.getElementById("voice-form").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const transcript = document.getElementById("voice-query").value;
+        const outEl = document.getElementById("voice-output");
+        outEl.textContent = "Querying Gemini Live Voice Assistant...";
+        if (apiAvailable) {
+          try {
+            const res = await fetch("/api/voice/assistant", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ transcript }),
+            });
+            if (res.ok) {
+              const data = await res.json();
+              outEl.textContent = `${data.response_text} [Tools: ${(data.tool_calls_executed || []).join(", ") || "none"}]`;
+              return;
+            }
+          } catch (_err) {
+            // Fallback below
+          }
+        }
+        const q = transcript.toLowerCase();
+        if (q.includes("hospital") || q.includes("medical") || q.includes("shelter")) {
+          outEl.textContent = "Nearest accessible hospital near Sector 4 is Rajiv Gandhi Government General Hospital (1.48 km away via flood-cleared eastern corridor). [Tools: find_nearest_accessible_hospital]";
+        } else if (q.includes("dispatch") || q.includes("unit") || q.includes("ndrf")) {
+          outEl.textContent = "Active dispatch has 4 emergency unit orders deployed (NDRF-BOAT-04, AMB-MED-11, SDRF-CLEAR-02, TNFRS-HAZ-07). [Tools: get_dispatch_plan]";
+        } else {
+          outEl.textContent = "Monitoring 3 live multi-agency hazard feeds (USGS M4.8, GDACS Red Flood Alert, NASA FIRMS Hotspot). [Tools: get_active_hazard_summary]";
+        }
+      });
+
+      document.getElementById("speak-reply-btn").addEventListener("click", () => {
+        const text = document.getElementById("voice-output").textContent || "";
+        if ("speechSynthesis" in window && text) {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+        }
+      });
+
+      document.getElementById("interpret-form").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const target_language = document.getElementById("target-lang").value;
+        const transcript = document.getElementById("interpret-text").value;
+        const outEl = document.getElementById("interpret-output");
+        outEl.textContent = "Translating via Field Interpreter Mode...";
+        if (apiAvailable) {
+          try {
+            const res = await fetch("/api/voice/interpret", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ transcript, target_language }),
+            });
+            if (res.ok) {
+              const data = await res.json();
+              outEl.textContent = `${data.translated_transcript} (tool_calling_enabled=${data.tool_calling_enabled})`;
+              return;
+            }
+          } catch (_err) {
+            // Fallback below
+          }
+        }
+        const demoAlerts = (cachedMission && cachedMission.dispatch && cachedMission.dispatch.translated_alerts) || EMBEDDED_DEMO_MISSION.dispatch.translated_alerts;
+        const fallbackText = demoAlerts[target_language] || `[${target_language.toUpperCase()}] ${transcript}`;
+        outEl.textContent = `${fallbackText} (tool_calling_enabled=false)`;
+      });
+
+      loadAll();
+    })();
+  </script>
+</body>
+</html>

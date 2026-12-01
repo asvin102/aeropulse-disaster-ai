@@ -1,0 +1,30 @@
+services:
+  aeropulse-api:
+    build:
+      context: .
+      target: cpu
+    container_name: aeropulse-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      - AEROPULSE_DEMO_MODE=true
+      - AEROPULSE_LOG_JSON=true
+    volumes:
+      - ./outputs:/app/outputs
+    restart: unless-stopped
+
+  aeropulse-orchestrator-demo:
+    build:
+      context: .
+      target: cpu
+    container_name: aeropulse-orchestrator-demo
+    env_file:
+      - .env.example
+    environment:
+      - AEROPULSE_DEMO_MODE=true
+    volumes:
+      - ./outputs:/app/outputs
+    command: ["python", "-m", "agents.orchestrator", "--demo"]
+    profiles: ["cli"]

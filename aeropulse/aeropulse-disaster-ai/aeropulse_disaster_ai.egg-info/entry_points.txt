@@ -1,0 +1,5 @@
+[console_scripts]
+aeropulse-api = api.main:main
+aeropulse-benchmark = edge_pipeline.runtime:main
+aeropulse-georef = edge_pipeline.georeference:main
+aeropulse-orchestrator = agents.orchestrator:main
